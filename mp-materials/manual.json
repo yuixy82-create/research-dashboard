@@ -268,6 +268,21 @@
  ],
  "timeline": [
   {
+   "when": "26.11.30",
+   "title": "미 정부: 대중 사업 주의보 공동 발령",
+   "body": "국무부·국토안보부·USTR 공동 발령: 중국 국무원령 6건이 미국 기업의 사업 위험을 키움<br>국무원령 제839호: 핵심 광물 공급망 다변화와 중국 의존 축소에 나선 기업이 처벌 대상이 될 수 있다고 경고<br>새 제재·관세 없음, 기업에 노출 점검 권고. 유예 만료일 27.01.10 유지",
+   "links": [
+    [
+     "미 국무부",
+     "https://www.state.gov/releases/office-of-the-spokesman/2026/11/china-business-advisory-recent-china-state-council-decrees-represent-heightened-risks-for-american-businesses-operating-in-or-doing-business-with-the-peoples-republic-of-china"
+    ],
+    [
+     "Bloomberg",
+     "https://finance.yahoo.com/economy/policy/articles/us-warns-rising-risks-china-012535454.html"
+    ]
+   ]
+  },
+  {
    "when": "26.11.25",
    "title": "미 USTR: 중국산에 301조 추가 관세 제안",
    "body": "과잉생산 301조 조사 결과: 중국산에 최대 20% 추가 관세 제안, 협의 미흡 시 최대 40%<br>확정 전: 의견 접수 27.01.05까지, 공청회 27.01.25, 발효일 미정<br>중국 상무부 26.11.26: 단호히 반대, 필요한 조치를 취할 권리 유보. 희토류 언급 없음",
