@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 1.01,
-  "prev": 5.47,
+  "price": 1.09,
+  "prev": 5.42,
   "high52": 19.0,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-02",
-    "close": 5.47
-   },
    {
     "date": "2026-06-03",
     "close": 5.42
@@ -969,6 +965,10 @@
    {
     "date": "2026-12-02",
     "close": 1.01
+   },
+   {
+    "date": "2026-12-03",
+    "close": 1.09
    }
   ]
  },
@@ -1086,6 +1086,12 @@
    "modified": "2026-10-07"
   },
   {
+   "title": "CNSide Becomes Medicare-Enrolled Laboratory",
+   "link": "https://cnside-dx.com/cnside-becomes-medicare-enrolled-laboratory/",
+   "date": "2026-05-07",
+   "modified": "2026-12-03"
+  },
+  {
    "title": "CNSide Expands U.S. Coverage with Blue Shield of California Agreement for CNS Cancer Diagnostics",
    "link": "https://cnside-dx.com/cnside-expands-u-s-coverage-with-blue-shield-of-california-agreement-for-cns-cancer-diagnostics/",
    "date": "2026-04-28",
@@ -1156,12 +1162,6 @@
    "link": "https://cnside-dx.com/cnside-to-attend-aacr-special-conference-on-brain-cancer-research/",
    "date": "2026-03-17",
    "modified": "2026-06-05"
-  },
-  {
-   "title": "CNSide’s Expert Team Behind Advanced CSF Testing",
-   "link": "https://cnside-dx.com/cnsides-expert-team-behind-advanced-csf-testing/",
-   "date": "2026-03-06",
-   "modified": "2026-05-21"
   }
  ],
  "reddit": [],
@@ -1224,6 +1224,13 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-03",
+   "level": "yellow",
+   "axis": "진단",
+   "text": "CNSide: CNSide Becomes Medicare-Enrolled Laboratory",
+   "link": "https://cnside-dx.com/cnside-becomes-medicare-enrolled-laboratory/"
+  },
   {
    "date": "2026-11-19",
    "level": "yellow",
@@ -1464,7 +1471,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-03 01:36",
+  "updated": "2026-12-03 23:34",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1479,6 +1486,6 @@
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 0
+  "new_events": 1
  }
 }
