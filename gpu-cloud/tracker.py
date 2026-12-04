@@ -3214,8 +3214,30 @@ def collect_etf_credit_proxy(existing):
 #   일별, 오픈AI·앤스로픽 7일 합산 지출(USD)·토큰 수. 2025-01-01부터.
 #   표본 = Ramp 토큰 지출 관리 상품 가입사 → 수준·증가율은 표본 확대 효과 포함. 단가·비중은 그 영향 없음
 # ------------------------------------------------------------
-RAMP_URL = "https://ramp.com/data/ai-index/chart-data/tokenPrices"
-RAMP_VOL_URL = "https://ramp.com/data/ai-index/chart-data/tokenVolumes"
+# 26.11 말 Ramp가 데이터 주소를 chart-data → token-data 로 옮김. 옛 주소는 26.11.15 주에서 멈춘 채 남아 있어
+# 조용히 2주 늦은 값을 주고 있었음(26.12.04 발견). 두 주소를 다 읽어 더 최근 날짜가 있는 쪽을 쓴다.
+RAMP_BASES = ["https://ramp.com/data/ai-index/token-data/", "https://ramp.com/data/ai-index/chart-data/"]
+RAMP_URL = RAMP_BASES[0] + "tokenPrices"
+RAMP_VOL_URL = RAMP_BASES[0] + "tokenVolumes"
+
+
+def _ramp_fetch(name, date_key, hdr, timeout=60):
+    """Ramp 주소 후보를 모두 읽어 가장 최근 날짜까지 있는 응답을 고름. 반환: (rows, 주소)"""
+    best, best_last, best_url = [], "", ""
+    for base in RAMP_BASES:
+        try:
+            rows = json.loads(http_get(base + name, headers=hdr, timeout=timeout))
+        except Exception as e:
+            print("  Ramp %s 읽기 실패 (%s): %s" % (name, base.rstrip("/").rsplit("/", 1)[-1], str(e)[:80]))
+            continue
+        if not isinstance(rows, list) or not rows:
+            continue
+        last = max((str(r.get(date_key) or "") for r in rows if isinstance(r, dict)), default="")
+        if last > best_last:
+            best, best_last, best_url = rows, last, base + name
+    if best_url:
+        print("  Ramp %s: %s 사용 (최근 %s)" % (name, best_url.split("/ai-index/")[-1], best_last))
+    return best, best_url
 
 
 def collect_ramp_tokens():
@@ -3225,11 +3247,9 @@ def collect_ramp_tokens():
     Ramp가 과거치도 수시로 고치므로 새 형식이 잡히면 캐시를 통째로 교체한다("_replace")."""
     out = {}
     hdr = {"Accept": "application/json", "Referer": "https://ramp.com/data/ai-index"}
-    try:
-        rows = json.loads(http_get(RAMP_URL, headers=hdr))
-    except Exception as e:
-        print("  Ramp 단가 수집 실패:", e)
-        rows = []
+    rows, _ = _ramp_fetch("tokenPrices", "usage_date", hdr)
+    if not rows:
+        print("  [warn] Ramp 단가: 0건 — 주소나 형식이 또 바뀌었는지 확인 필요")
     if any("price_per_million" in r for r in rows[:50]):
         px, px_a, px_o = {}, {}, {}
         for r in rows:
@@ -3241,11 +3261,11 @@ def collect_ramp_tokens():
         if px:
             out.update({"RAMP_PX_ALL": px, "RAMP_PX_ANT": px_a, "RAMP_PX_OAI": px_o, "_replace": True})
             print("  Ramp 단가: %d일 (%s ~ %s), 최근 $%.3f/M" % (len(px), min(px), max(px), px[max(px)]))
-        try:
-            vrows = json.loads(http_get(RAMP_VOL_URL, headers=hdr, timeout=60))
-        except Exception as e:
-            print("  Ramp 지출·사용량 수집 실패:", e)
-            vrows = []
+        vrows, _ = _ramp_fetch("tokenVolumes", "period_end", hdr)
+        # 새 주소는 업체별(maker)·모델별(model) 두 벌이 함께 옴. 둘을 더하면 이중 계산이라
+        # Ramp 차트와 같은 업체별 줄만 씀. 옛 주소(model만 있음)는 전부 합산.
+        if any(r.get("dimension_type") == "maker" for r in vrows):
+            vrows = [r for r in vrows if r.get("dimension_type") == "maker"]
         agg = {}
         for r in vrows:
             d, mk, v = r.get("period_end"), r.get("model_maker"), r.get("metric_value")
@@ -4012,12 +4032,15 @@ def build_html():
             return list(pts)                    # 이미 주간 계열(26.11~ Ramp 지출·사용량)
         last = d2o(pts[-1][0])
         return [(d, v) for d, v in pts if (last - d2o(d)) % 7 == 0]
-    ramp_vol = _rebase_at(_weekly(hist_series(cache, "RAMP_VOL")))
-    ramp_vol_a = _rebase_at(_weekly(hist_series(cache, "RAMP_VOL_ANT")))
-    ramp_vol_o = _rebase_at(_weekly(hist_series(cache, "RAMP_VOL_OAI")))
-    ramp_sp = _rebase_at(_weekly(hist_series(cache, "RAMP_SPEND")))
-    ramp_sp_a = _rebase_at(_weekly(hist_series(cache, "RAMP_SPEND_ANT")))
-    ramp_sp_o = _rebase_at(_weekly(hist_series(cache, "RAMP_SPEND_OAI")))
+    # Ramp 지수를 그대로 그림 (26.12.04~): ramp.com 차트와 같은 숫자가 나오게. 26.01부터 표시
+    _since = lambda pts, d0="2026-01-01": [(d, round(v, 1)) for d, v in pts if d >= d0]
+    ramp_vol = _since(_weekly(hist_series(cache, "RAMP_VOL")))
+    ramp_vol_a = _since(_weekly(hist_series(cache, "RAMP_VOL_ANT")))
+    ramp_vol_o = _since(_weekly(hist_series(cache, "RAMP_VOL_OAI")))
+    ramp_sp = _since(_weekly(hist_series(cache, "RAMP_SPEND")))
+    ramp_sp_a = _since(_weekly(hist_series(cache, "RAMP_SPEND_ANT")))
+    ramp_sp_o = _since(_weekly(hist_series(cache, "RAMP_SPEND_OAI")))
+    _jan = lambda pts: (sum(v for d, v in pts if d < "2026-02-01") / max(1, len([1 for d, v in pts if d < "2026-02-01"]))) if pts else 0
     ramp_px = _weekly([(d, v) for d, v in hist_series(cache, "RAMP_PX_ALL") if d >= "2025-01-01"])
     ramp_px_a = _weekly([(d, v) for d, v in hist_series(cache, "RAMP_PX_ANT") if d >= "2025-01-01"])
     ramp_px_o = _weekly([(d, v) for d, v in hist_series(cache, "RAMP_PX_OAI") if d >= "2025-01-01"])
@@ -4030,7 +4053,7 @@ def build_html():
     for i in range(len(or_raw)):
         win = [v for _, v in or_raw[max(0, i - 6):i + 1]]
         or_7d.append((or_raw[i][0], round(sum(win) / len(win), 4)))
-    or_idx = _rebase_at(_weekly(or_7d))
+    or_idx = _rebase_at(_weekly(or_7d), base=(_jan(ramp_vol) or 100.0))   # Ramp 전체의 26.01 평균 수준에 맞춰 겹쳐 그림
     goog_tok = seed_series("google_tokens_month")
     gb300 = daily_series(cache, bk("GB300"))
     b200v = daily_series(cache, bk("B200"))
@@ -4254,7 +4277,7 @@ def build_html():
     ramp_gain = ""
     if ramp_vol and ramp_sp:
         ramp_gain = "26.01 대비 사용량 %.0f배 · 지출 %.0f배 · 단가 %+.0f%%" % (
-            ramp_vol[-1][1] / 100, ramp_sp[-1][1] / 100,
+            ramp_vol[-1][1] / (_jan(ramp_vol) or 1), ramp_sp[-1][1] / (_jan(ramp_sp) or 1),
             (ramp_px[-1][1] / [v for d, v in ramp_px if d >= "2026-01-01"][0] - 1) * 100)
 
     c_agent = svg_chart([
@@ -4387,16 +4410,17 @@ GB300은 시간당 정가를 공개하는 곳이 베르다 한 곳뿐임(오라�
 
 <div class="card-sec">
 <span class="banner">⑫ 토큰 경제 — 사용량 · 지출 · 단가 · 도입률 <span class="u">Ramp 원본 데이터 (전체 = 전 업체 합)</span></span>
-<div class="sub">토큰 사용량 <span class="d">(주간, Ramp 지수, 26.01 = 100)</span>""" + ("<span class='r'>굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI · 빨강 = 오픈라우터</span>" if or_idx else "<span class='r'>굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span>") + """</div>
+<div class="sub">토큰 사용량 <span class="d">(주간, Ramp 지수 그대로)</span>""" + ("<span class='r'>굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI · 빨강 = 오픈라우터</span>" if or_idx else "<span class='r'>굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span>") + """</div>
 """ + c_tok_vol + """
-<div class="sub">토큰 지출 <span class="d">(주간, Ramp 지수, 26.01 = 100)</span><span class="r">굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span></div>
+<div class="sub">토큰 지출 <span class="d">(주간, Ramp 지수 그대로)</span><span class="r">굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span></div>
 """ + c_tok_spend + """
 <div class="sub">토큰 단가 <span class="d">($/백만 토큰, 입력·출력·캐시 가중 평균)</span><span class="r">굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span></div>
 """ + c_tok_px + """
 <div class="sub">AI 도입률 <span class="d">(AI에 돈을 내는 미국 기업 비중, 월간)</span><span class="r">굵은 올리브 = 전체 · 연한 올리브 = 앤스로픽 · 청록 = 오픈AI</span></div>
 """ + c_tok_adopt + """
 <div class="note"><b>올리브·청록 선 = Ramp(램프)</b>: 미국 기업용 법인카드·결제 회사. AI 지출 관리 상품을 쓰는 가입 기업이 모델 업체에 실제로 낸 돈과 토큰 수. <span class="key">중소·중견기업 위주 표본</span>. 매일 수집 · 사용량·지출은 주간(""" + ramp_wk_last + """ 주까지), 단가는 일별(""" + ramp_last + """까지)<br>
-<span class="key">26.11 Ramp가 공개 형식을 바꿔 과거 값까지 새 기준(주간 지수)으로 전부 교체함. 새 고객이 연결되면 Ramp가 과거치를 고치므로 수준보다 방향을 볼 것. 단가와 업체별 비중은 신뢰 가능</span><br>
+<span class="key">숫자는 ramp.com 차트의 지수 그대로(업체별 합계, 금요일에 끝나는 주). 달러가 아니라 지수이고, 새 고객이 연결되면 Ramp가 과거치를 고치므로 수준보다 방향을 볼 것. 단가와 업체별 비중은 신뢰 가능</span><br>
+26.12.04 수집 주소 교체: Ramp가 26.11 말 데이터 주소를 옮겨 그동안 26.11.15 주에서 멈춰 있었음. 예전의 "26.01 = 100" 표시는 없앰<br>
 최근 주 지출 비중: """ + ramp_share + """<br>
 <b>AI 도입률</b>: Ramp 고객 기업 중 그달 AI 서비스에 결제가 있었던 비중. "쓰는 회사가 느는지"를 보는 지표라 위 지수와 분리해서 봄. 월 1회 갱신""" + ("""<br>
 <b>빨간 선 = 오픈라우터</b>: 여러 AI 모델을 중계하는 개발자용 서비스의 일별 처리 토큰. 매일 수집 (출처 openrouter.ai/rankings, CC BY 4.0)""" if or_idx else """<br>
