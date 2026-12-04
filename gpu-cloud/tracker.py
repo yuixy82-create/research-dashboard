@@ -2369,6 +2369,11 @@ SEED = {
             ["2026-07-22", 74.3], ["2026-09-24", 76.8]
         ]
     },
+    "crwv_announced": {
+        "label": "코어위브 분기 실적 발표일: [분기 말일, 발표일]",
+        "source": "CoreWeave IR",
+        "points": [["2026-09-30", "2026-11-10"]]
+    },
     "crwv_margin": {
         "label": "코어위브 조정영업이익률(%)",
         "source": "CoreWeave 분기 실적발표",
@@ -4167,9 +4172,18 @@ def build_html():
         if gaps[-1][0] == "2026-09-30":
             gap_note += ("<br>26.3Q (26.11.10 발표): 매출 $3,661M / 조정영익 $379M (10.4%) / 순이자비용 $846M (23.1%). "
                          "26.4Q는 연간 가이던스 역산으로 조정영익률 약 16%, 이자비용 $1.05~1.15B(약 23%) → 갭 약 -7%p (계산)")
+    # 끝 라벨은 분기 말일(26.09.30) 대신 분기(26.3Q)로, 발표일이 있으면 둘째 줄에 붙임
+    _ann = {p[0]: p[1] for p in SEED.get("crwv_announced", {}).get("points", []) if len(p) >= 2}
+
+    def _cw_tag(pts):
+        if not pts:
+            return {}
+        d = pts[-1][0]
+        return {"end_tag": _q(d),
+                "delta_suffix": "전분기比" + (" · %s 발표" % fmt_kr(_ann[d]) if d in _ann else "")}
     c_gap = svg_chart([
-        {"label": "이자비용/매출", "color": T["red"], "width": 2.4, "markers": True, "points": cw_int},
-        {"label": "조정영업이익률", "color": T["primary"], "width": 2.4, "markers": True, "points": cw_mgn},
+        dict({"label": "이자비용/매출", "color": T["red"], "width": 2.4, "markers": True, "points": cw_int}, **_cw_tag(cw_int)),
+        dict({"label": "조정영업이익률", "color": T["primary"], "width": 2.4, "markers": True, "points": cw_mgn}, **_cw_tag(cw_mgn)),
     ], h=250, yfmt=lambda v: "%.0f%%" % v)
     usd = lambda v: "$%.0fB" % v
     tt_dates = {d for d, _ in ant_tt}       # 티커트랜드 점은 전부 추정 → 속 빈 점
