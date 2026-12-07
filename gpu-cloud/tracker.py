@@ -3775,7 +3775,7 @@ def daily_series(cache, fn):
 FRESH_RULES = [  # (표시 이름, 섹션, 캐시 키, 허용 일수)
     ("SDH100RT 지수 (Silicon Data)", "①", "SD_H100_NEO", 4),
     ("SDB200RT 지수 (Silicon Data)", "②", "SD_B200_ALL", 4),
-    ("블랙웰 온디맨드 중위 (Price of Compute)", "②", "POC_B300_OD", 3),
+    ("B300 지수 (Silicon Data)", "②", "SD_B300_ALL", 4),
     ("미국 국채 금리 (FRED)", "③", "UST10Y", 8),
     ("하이일드 스프레드 (FRED)", "④", "HY_OAS", 8),
     ("SOFR (FRED)", "⑤", "SOFR", 8),
@@ -4028,7 +4028,8 @@ def build_html():
     sa_mid = hist_series(cache, "SA_CT_MID")             # 1년 계약가 중간값
     bw_seed = sorted({**dict(seed_series("blackwell")),
                       **dict(hist_series(cache, "SD_B200_ALL"))}.items())
-    poc_b300 = hist_series(cache, "POC_B300_OD")
+    poc_b300 = hist_series(cache, "POC_B300_OD")        # 26.12.07부터 화면에서는 뺌(수집은 계속)
+    sd_b300 = hist_series(cache, "SD_B300_ALL")         # Silicon Data B300 지수 (26.11.07~)
     cds = seed_series("cds")
     ora_cds = seed_series("oracle_cds")
     cw_mgn = seed_series("crwv_margin")
@@ -4312,7 +4313,7 @@ def build_html():
     ], h=230, yfmt=lambda v: "%.2f%%" % v)
     c_next = svg_chart([
         {"label": "SDB200RT 지수", "color": T["primary"], "width": 2.6, "points": bw_seed},
-        {"label": "B300 중위", "color": T["teal"], "width": 2.2, "points": poc_b300},
+        {"label": "B300 지수", "color": T["teal"], "width": 2.2, "points": sd_b300},
         {"label": "GB300", "color": T["chartGray"], "width": 1.6, "points": gb300},
     ], h=260)
     c_cds = svg_chart([
@@ -4473,7 +4474,8 @@ CME가 이 지수 선물을 26.10.05 상장 예정으로 발표(26.08.11)했으�
 """ + c_next + """
 <div class="note">최신 세대 = <b>신규 수요 온도계</b> / H100 = <b>기존 담보</b>. 역할이 달라 둘 다 봐야 함<br>
 <b>지금부터 나가는 대출의 담보는 GB300·루빈이라, 앞으로의 무게중심은 이쪽임</b><br>
-올리브 = SDB200RT 공식 지수 / 청록 = B300 온디맨드 중위(Price of Compute, 9~11개사 매일)<br>
+올리브 = SDB200RT 공식 지수 / 청록 = B300 공식 지수. 둘 다 Silicon Data의 관측 가격 기반 지수(업체 정가보다 낮게 나옴)<br>
+B300 지수는 Silicon Data가 새로 공개해 26.11.07부터만 있음. 그 전에 쓰던 B300 정가 중위(Price of Compute)는 26.12.07에 뺌<br>
 GB300은 시간당 정가를 공개하는 곳이 베르다 한 곳뿐임(오라클 API 포함해도 2곳). 지수도 계약가도 아직 없음<br>
 루빈은 전 업체가 "문의 요망"이라 수집 가능한 가격이 아예 없음</div>
 </div>
@@ -4595,7 +4597,7 @@ GB300은 시간당 정가를 공개하는 곳이 베르다 한 곳뿐임(오라�
 </div>
 
 <footer>
-Source: Silicon Data 공식 지수(SDH100RT·SDB200RT 등, 무료 공개 페이지 자동수집), SemiAnalysis 1년 계약가 범위(자동수집), Price of Compute 공개 API(블랙웰 중위가),
+Source: Silicon Data 공식 지수(SDH100RT·SDB200RT·B300 등, 무료 공개 페이지 자동수집), SemiAnalysis 1년 계약가 범위(자동수집),
 코어위브·네비우스·크루소·람다·투게더·베르다 등 공식 가격 페이지 + 오라클 OCI 공개 가격 API(자동수집), FRED(금리·신용스프레드),
 CRWV·ORCL CDS(사용자 제공 PDF 차트 픽셀 판독), 앤스로픽·오픈AI 매출(언론 보도), 코어위브 분기 실적(SEC 공시), Ramp AI Index 토큰 데이터(ramp.com/data/ai-index 공개 차트 원본), TickerTrends ARR 추정.<br>
 Note: 지수의 26.08.19 이전 구간은 PDF 차트 판독값(<b>오차 약 ±1%</b>)이고 이후는 자동수집값이라 이어붙인 계열임.
