@@ -23,7 +23,7 @@ text-decoration:none;font-weight:600}
 .stripes i:nth-child(2){height:29px;margin-top:9px}
 .stripes i:nth-child(3){height:21px;margin-top:17px}
 .hero h1{font-size:22px;font-weight:800;margin:0}
-.hero .sub{font-size:11.5px;opacity:.85;margin-top:4px}
+.hero .sub{font-size:11.5px;opacity:.85;margin:4px 0 0;color:#fff;font-weight:500}
 
 /* 신호등 */
 .sig-row{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin-bottom:18px}
@@ -64,6 +64,10 @@ table.data tr.hl td{background:var(--fill);font-weight:700}
 .sub .d{font-weight:400;font-size:12.5px;color:var(--faint);margin-left:6px}
 .sub .r{font-weight:400;font-size:12px;color:var(--faint);float:right;padding-top:5px}
 .note{font-size:10.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.stale{border:2px solid var(--red);border-radius:10px;background:#fdf3f1;padding:12px 16px;margin:0 0 18px}
+.stale-t{font-size:14px;font-weight:800;color:var(--red);margin-bottom:4px}
+.stale ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--text)}
+.stale-n{font-size:11px;color:var(--muted);margin-top:6px}
 .note .key{color:var(--red);font-weight:800;font-size:11.5px}
 .thesis{background:var(--tint);border-left:5px solid var(--primary);padding:20px 24px;margin:0 0 22px}
 .thesis-title{font-weight:800;color:var(--primary);font-size:25px;margin-bottom:13px;letter-spacing:-.02em}
@@ -94,7 +98,7 @@ footer{font-size:10px;color:var(--faint);line-height:1.6;border-top:1px solid va
 <a class="back" href="../">← 리서치 아카이브</a>
 <span class="stripes"><i></i><i></i><i></i></span>
 <div><h1>AI 클라우드 임대가격 · 신용 트래커</h1>
-<div class="sub">빌드 2026-12-07 13:09 KST | 가격 누적 108일</div></div>
+<div class="sub">빌드 2026-12-07 14:18 KST | 가격 누적 108일</div></div>
 </div></header>
 <div class="wrap">
 
@@ -249,6 +253,7 @@ Source: Silicon Data 공식 지수(SDH100RT·SDB200RT 등, 무료 공개 페이�
 CRWV·ORCL CDS(사용자 제공 PDF 차트 픽셀 판독), 앤스로픽·오픈AI 매출(언론 보도), 코어위브 분기 실적(SEC 공시), Ramp AI Index 토큰 데이터(ramp.com/data/ai-index 공개 차트 원본), TickerTrends ARR 추정.<br>
 Note: 지수의 26.08.19 이전 구간은 PDF 차트 판독값(<b>오차 약 ±1%</b>)이고 이후는 자동수집값이라 이어붙인 계열임.
 오라클 CDS·프론티어 랩 매출은 보도 시점만 있는 이산 데이터라 점 사이는 직선 연결.<br>
+수집 점검: 자동 수집 9개 항목 모두 평소 주기 안에 갱신됨<br>
 정보 제공 목적이며 투자 권유가 아닙니다. Generated automatically via GitHub Actions.
 </footer>
 </div></body></html>
