@@ -3766,6 +3766,42 @@ def daily_series(cache, fn):
     return out
 
 
+# ------------------------------------------------------------
+# 신선도 점검 (26.12.07): 원천 사이트가 바뀌어 수집이 '오류 없이' 멈추는 일이 세 번 있었음
+#   (Ramp 26.10·26.11, Silicon Data 26.11). 자동 수집 계열의 마지막 날짜가 허용 일수를 넘으면
+#   화면 맨 위에 경고를 띄우고 로그에도 남긴다. 허용 일수 = 평소 발표 주기 + 휴일 여유.
+#   사람이 넣어야 이어지는 것(CDS PDF, 뉴스 수치)과 무료 공개가 끝난 것(SemiAnalysis 계약가)은 대상이 아님.
+# ------------------------------------------------------------
+FRESH_RULES = [  # (표시 이름, 섹션, 캐시 키, 허용 일수)
+    ("SDH100RT 지수 (Silicon Data)", "①", "SD_H100_NEO", 4),
+    ("SDB200RT 지수 (Silicon Data)", "②", "SD_B200_ALL", 4),
+    ("블랙웰 온디맨드 중위 (Price of Compute)", "②", "POC_B300_OD", 3),
+    ("미국 국채 금리 (FRED)", "③", "UST10Y", 8),
+    ("하이일드 스프레드 (FRED)", "④", "HY_OAS", 8),
+    ("SOFR (FRED)", "⑤", "SOFR", 8),
+    ("토큰 지출·사용량 (Ramp)", "⑫", "RAMP_SPEND", 21),
+    ("토큰 단가 (Ramp)", "⑫", "RAMP_PX_ALL", 21),
+    ("AI 도입률 (Ramp)", "⑫", "RAMP_ADOPT", 95),
+]
+
+
+def check_freshness(cache, today=None):
+    """[(이름, 섹션, 마지막 날짜 또는 None, 경과 일수, 허용 일수)] — 허용 일수를 넘긴 것만."""
+    today = today or datetime.now(KST).date()
+    stale = []
+    for name, sec, key, limit in FRESH_RULES:
+        s = cache.get("series", {}).get(key) or {}
+        ds = [d for d, v in s.items() if v is not None]
+        if not ds:
+            stale.append((name, sec, None, None, limit))
+            continue
+        last = max(ds)
+        age = (today - date.fromisoformat(last)).days
+        if age > limit:
+            stale.append((name, sec, last, age, limit))
+    return stale
+
+
 def hist_series(cache, key):
     """FRED·야후처럼 과거치를 통째로 받은 시계열."""
     s = cache.get("series", {}).get(key, {})
@@ -3848,7 +3884,7 @@ text-decoration:none;font-weight:600}
 .stripes i:nth-child(2){height:29px;margin-top:9px}
 .stripes i:nth-child(3){height:21px;margin-top:17px}
 .hero h1{font-size:22px;font-weight:800;margin:0}
-.hero .sub{font-size:11.5px;opacity:.85;margin-top:4px}
+.hero .sub{font-size:11.5px;opacity:.85;margin:4px 0 0;color:#fff;font-weight:500}
 
 /* 신호등 */
 .sig-row{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin-bottom:18px}
@@ -3889,6 +3925,10 @@ table.data tr.hl td{background:var(--fill);font-weight:700}
 .sub .d{font-weight:400;font-size:12.5px;color:var(--faint);margin-left:6px}
 .sub .r{font-weight:400;font-size:12px;color:var(--faint);float:right;padding-top:5px}
 .note{font-size:10.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.stale{border:2px solid var(--red);border-radius:10px;background:#fdf3f1;padding:12px 16px;margin:0 0 18px}
+.stale-t{font-size:14px;font-weight:800;color:var(--red);margin-bottom:4px}
+.stale ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--text)}
+.stale-n{font-size:11px;color:var(--muted);margin-top:6px}
 .note .key{color:var(--red);font-weight:800;font-size:11.5px}
 .thesis{background:var(--tint);border-left:5px solid var(--primary);padding:20px 24px;margin:0 0 22px}
 .thesis-title{font-weight:800;color:var(--primary);font-size:25px;margin-bottom:13px;letter-spacing:-.02em}
@@ -3966,6 +4006,19 @@ def build_html():
     cache = load_json(CACHE_FILE, {"daily": {}, "series": {}})
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     n_days = len(cache.get("daily", {}))
+    stale = check_freshness(cache)
+    if stale:
+        _rows = "".join(
+            "<li><b>%s %s</b>: %s</li>" % (
+                sec, htmlmod.escape(name),
+                ("마지막 값 %s, %d일째 그대로 (평소 %d일 안에 갱신)" % (fmt_kr(last), age, limit)) if last else "값이 하나도 없음")
+            for name, sec, last, age, limit in stale)
+        fresh_html = ('<div class="stale"><div class="stale-t">수집 점검: 아래 데이터가 멈춰 있음</div><ul>' + _rows +
+                      '</ul><div class="stale-n">원천 사이트의 주소나 형식이 바뀌었을 수 있음. 해당 차트의 최근 구간은 실제와 다를 수 있음</div></div>')
+        fresh_foot = "수집 점검: %d개 중 %d개 멈춤 (맨 위 경고 참고)" % (len(FRESH_RULES), len(stale))
+    else:
+        fresh_html = ""
+        fresh_foot = "수집 점검: 자동 수집 %d개 항목 모두 평소 주기 안에 갱신됨" % len(FRESH_RULES)
 
     h_list = daily_series(cache, bk("H100"))            # 업체 공시 정가(호가)
     # 공식 지수: PDF로 읽어둔 과거치 + 오늘부터의 자동 수집을 이어붙인다 (같은 지수)
@@ -4394,7 +4447,7 @@ def build_html():
 <div class="sub">빌드 """ + now + """ | 가격 누적 """ + str(n_days) + """일</div></div>
 </div></header>
 <div class="wrap">
-
+""" + fresh_html + """
 <div class="thesis">
 <div class="thesis-title">""" + ANALYSIS["title"] + """</div>
 <ul>""" + thesis + """</ul>
@@ -4547,6 +4600,7 @@ Source: Silicon Data 공식 지수(SDH100RT·SDB200RT 등, 무료 공개 페이�
 CRWV·ORCL CDS(사용자 제공 PDF 차트 픽셀 판독), 앤스로픽·오픈AI 매출(언론 보도), 코어위브 분기 실적(SEC 공시), Ramp AI Index 토큰 데이터(ramp.com/data/ai-index 공개 차트 원본), TickerTrends ARR 추정.<br>
 Note: 지수의 26.08.19 이전 구간은 PDF 차트 판독값(<b>오차 약 ±1%</b>)이고 이후는 자동수집값이라 이어붙인 계열임.
 오라클 CDS·프론티어 랩 매출은 보도 시점만 있는 이산 데이터라 점 사이는 직선 연결.<br>
+""" + fresh_foot + """<br>
 정보 제공 목적이며 투자 권유가 아닙니다. Generated automatically via GitHub Actions.
 </footer>
 </div></body></html>"""
@@ -4625,6 +4679,11 @@ def main():
 
     save_json(CACHE_FILE, cache)
     print("cache.json 저장 (가격 %d일, 시계열 %d종)" % (len(cache["daily"]), len(cache["series"])))
+    _stale = check_freshness(cache)
+    for name, sec, last, age, limit in _stale:
+        print("  [warn] 신선도: %s %s — %s" % (sec, name, ("마지막 %s, %d일 경과 (허용 %d일)" % (last, age, limit)) if last else "값 없음"))
+    if not _stale:
+        print("신선도 점검: %d개 항목 정상" % len(FRESH_RULES))
     build_html()
 
 
