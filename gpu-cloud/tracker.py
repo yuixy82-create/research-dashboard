@@ -2787,6 +2787,66 @@ SD_TICKER_PAT = [
 ]
 
 
+# 26.11.28 무렵 페이지 개편: "All Silicon Data indices" 표 + 지수별 하위 페이지(최근 30일 일별 값).
+#   H100·B200·A100 줄이 "H100(SDH100RT) $…"에서 "H100 Neo-Cloud Index | SDH100RT | $…"로 바뀌어
+#   옛 티커 패턴이 안 맞았고, H200·MI300X만 우연히 계속 잡혀 실패 경고 없이 26.11.27에서 멈춰 있었음(26.12.07 발견).
+SD_ROWS = [  # (캐시 키, 표의 행 이름, 30일 일별 값이 있는 하위 페이지)
+    ("SD_H100_NEO", "H100 Neo-Cloud Index", "h100"),
+    ("SD_A100_NEO", "A100 Neo-Cloud Index", "a100"),
+    ("SD_H100_HYP", "H100 Hyperscaler Index", None),
+    ("SD_A100_HYP", "A100 Hyperscaler Index", None),
+    ("SD_B200_ALL", "B200 Index", "b200"),
+    ("SD_B300_ALL", "B300 Index", "b300"),
+    ("SD_H200_ALL", "H200 Index", "h200"),
+    ("SD_MI300X_ALL", "MI300X Index", "mi300x"),
+]
+_SD_DATE = r"([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{4})"
+
+
+def _sd_iso(mon, day, year):
+    try:
+        return date(int(year), _MONS[mon], int(day)).isoformat()
+    except Exception:
+        return None
+
+
+def _sd_table(text):
+    """개편된 요약 표에서 {키: (기준일, 값)}. 기준일은 그 행 바로 앞의 'as of' 날짜."""
+    asofs = [(m.start(), _sd_iso(*m.groups())) for m in re.finditer(r"(?i)as of\s*\|?\s*" + _SD_DATE, text)]
+    res = {}
+    for key, name, _ in SD_ROWS:
+        for m in re.finditer(re.escape(name) + r"\s*\|[^$]{0,40}\$\s*([\d.]+)", text):
+            before = [d for pos, d in asofs if d and 0 <= m.start() - pos <= 1500]
+            after = [d for pos, d in asofs if d and 0 <= pos - m.end() <= 300]
+            d = before[-1] if before else (after[0] if after else None)
+            try:
+                v = round(float(m.group(1)), 4)
+            except ValueError:
+                continue
+            if d and 0.05 <= v <= 100:
+                res[key] = (d, v)          # 같은 이름이 여러 번 나오면 뒤(요약 표)의 값을 씀
+    return res
+
+
+def _sd_daily(text):
+    """지수 페이지의 '— daily readings in USD … Date | Price' 표 → {날짜: 값} (최근 30일)."""
+    m = re.search(r"daily readings in USD.{0,80}?Price\s*\(USD[^)]{0,16}\)", text)
+    if not m:
+        return {}
+    seg = text[m.end(): m.end() + 1600]
+    seg = re.split(r"\|\s*1W\b|30D low|rental price trend", seg)[0]
+    out = {}
+    for mon, day, year, val in re.findall(r"\|\s*" + _SD_DATE + r"\s*\|\s*([\d.]+)\s*(?=\||$)", seg):
+        d = _sd_iso(mon, day, year)
+        try:
+            v = round(float(val), 4)
+        except ValueError:
+            continue
+        if d and 0.05 <= v <= 100:
+            out[d] = v
+    return out
+
+
 def collect_silicondata():
     """{'SD_H100_NEO': {'2026-08-19': 2.68}, ...} 형태로 반환."""
     page = http_get(SD_URL)
@@ -2795,6 +2855,35 @@ def collect_silicondata():
         return {}
     text = html_to_text(page)
     out = {}
+    tbl = _sd_table(text)
+    if tbl:
+        for key, (d, v) in tbl.items():
+            out.setdefault(key, {})[d] = v
+        # 지수별 하위 페이지의 30일 일별 값으로 빈 날을 메움 (며칠 수집이 끊겨도 스스로 복구)
+        filled = []
+        for key, name, slug in SD_ROWS:
+            if not slug or key not in tbl:
+                continue
+            sub = http_get(SD_URL + "/" + slug, retries=1)
+            daily = _sd_daily(html_to_text(sub)) if sub else {}
+            if not daily:
+                continue
+            last_d = max(daily)
+            # 다른 구간(예: 하이퍼스케일러)의 표를 잘못 읽지 않았는지: 마지막 값이 요약 표와 같아야 채택
+            if abs(daily[last_d] - tbl[key][1]) > 0.015:
+                print("  [warn] Silicon Data %s: 일별 표 마지막 값 %s ≠ 요약 표 %s → 일별 표 무시" % (key, daily[last_d], tbl[key][1]))
+                continue
+            out[key].update(daily)
+            out[key][tbl[key][0]] = tbl[key][1]
+            filled.append("%s %d일" % (key[3:], len(daily)))
+        print("  개편 표 형식 파싱 성공 (%d종)%s" % (len(tbl), (" · 일별 보충: " + ", ".join(filled)) if filled else ""))
+        for k in sorted(out):
+            dd = sorted(out[k])[-1]
+            print(f"  {k:16s} {dd}  ${out[k][dd]}")
+        for need in ("SD_H100_NEO", "SD_B200_ALL"):
+            if need not in out:
+                print("  [warn] Silicon Data: %s 를 못 읽음 — 페이지 형식 확인 필요" % need)
+        return out
     for model in SD_MODELS:
         m = re.search(model + r"\s*\|?\s*Rental Price Index", text)
         if not m:
@@ -2876,7 +2965,11 @@ def collect_silicondata():
             dd = sorted(out[k])[-1]
             print(f"  {k:16s} {dd}  ${out[k][dd]}")
     if not out:
-        print("  [warn] Silicon Data: 지수 파싱 실패 (형식 3종 모두)")
+        print("  [warn] Silicon Data: 지수 파싱 실패 (형식 4종 모두)")
+    else:
+        for need in ("SD_H100_NEO", "SD_B200_ALL"):
+            if need not in out:
+                print("  [warn] Silicon Data: %s 를 못 읽음 — 페이지 형식 확인 필요" % need)
     return out
 
 
