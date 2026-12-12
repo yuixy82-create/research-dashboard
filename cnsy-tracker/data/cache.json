@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.8501,
-  "prev": 5.39,
+  "price": 0.716,
+  "prev": 5.42,
   "high52": 19.0,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-11",
-    "close": 5.42
-   },
    {
     "date": "2026-06-12",
     "close": 5.01
@@ -965,6 +961,10 @@
    {
     "date": "2026-12-10",
     "close": 0.85
+   },
+   {
+    "date": "2026-12-11",
+    "close": 0.72
    }
   ]
  },
@@ -1010,7 +1010,7 @@
    "nct": "NCT07098806",
    "title": "Multiple Dose Intraventricular Administration of Rhenium-186 NanoLiposome for Leptomeningeal Metastases",
    "status": "RECRUITING",
-   "updated": "2026-11-05",
+   "updated": "2026-12-11",
    "enroll": 24,
    "enrollType": "ESTIMATED",
    "primaryCompletion": "2027-07-31"
@@ -1166,7 +1166,7 @@
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
-  "checked": "2026-12-11"
+  "checked": "2026-12-12"
  },
  "disclosed": {
   "lm_multi_treated": 10,
@@ -1467,7 +1467,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-11 19:49",
+  "updated": "2026-12-12 14:12",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
