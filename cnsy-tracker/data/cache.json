@@ -1018,6 +1018,16 @@
  ],
  "news": [
   {
+   "title": "Cerenome Expands CSF Diagnostic Testing Coverage with UnitedHealthcare",
+   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-expands-csf-diagnostic-testing-coverage",
+   "date": "Thu, 10 Dec 2026 07:30:49 -0500"
+  },
+  {
+   "title": "Cerenome Announces In-Network Agreement with Cigna Healthcare for CNSide® Testing",
+   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-announces-network-agreement-cigna-healthcare-cnsider",
+   "date": "Mon, 30 Nov 2026 07:30:47 -0500"
+  },
+  {
    "title": "Cerenome Reports Interim ReSPECT-LM Data Supporting Repeat Dosing of REYOBIQ™ in Leptomeningeal Metastases at the 2026 SNO Annual Meeting",
    "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-reports-interim-respect-lm-data-supporting-repeat",
    "date": "Mon, 16 Nov 2026 07:30:13 -0500"
@@ -1056,16 +1066,6 @@
    "title": "Cerenome Announces New Dual Mechanism of Action Featuring Lethal DNA Damage and Beneficial Immunomodulation Supporting Lead Investigational Drug REYOBIQ™",
    "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-announces-new-dual-mechanism-action-featuring-lethal",
    "date": "Wed, 21 Oct 2026 07:30:33 -0400"
-  },
-  {
-   "title": "Cerenome Secures In-Network Agreement with Florida Blue for CNSide® CSF Tumor Cell Enumeration and Molecular Profile Tests",
-   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-secures-network-agreement-florida-blue-cnsider-csf",
-   "date": "Thu, 08 Oct 2026 07:30:33 -0400"
-  },
-  {
-   "title": "Cerenome Launches CNSide® CSF Molecular Profile Tests",
-   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-launches-cnsider-csf-molecular-profile-tests",
-   "date": "Tue, 06 Oct 2026 07:30:13 -0400"
   }
  ],
  "cnside": [
@@ -1166,7 +1166,7 @@
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  "disclosed": {
   "lm_multi_treated": 10,
@@ -1220,6 +1220,20 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-14",
+   "level": "orange",
+   "axis": "뉴스",
+   "text": "Cerenome Expands CSF Diagnostic Testing Coverage with UnitedHealthcare",
+   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-expands-csf-diagnostic-testing-coverage"
+  },
+  {
+   "date": "2026-12-14",
+   "level": "yellow",
+   "axis": "뉴스",
+   "text": "Cerenome Announces In-Network Agreement with Cigna Healthcare for CNSide® Testing",
+   "link": "https://ir.cerenome.com/news-releases/news-release-details/cerenome-announces-network-agreement-cigna-healthcare-cnsider"
+  },
   {
    "date": "2026-12-03",
    "level": "yellow",
@@ -1467,7 +1481,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-13 18:01",
+  "updated": "2026-12-14 12:19",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1476,12 +1490,12 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
+   "news": "ok",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 0
+  "new_events": 2
  }
 }
