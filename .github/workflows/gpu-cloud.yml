@@ -26,6 +26,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 드라이브 공개 폴더(gpu-cloud-news)의 최신 news_YYYYMMDD.json을 먼저 받는다 (26.12.15)
+      # update-news.yml 예약 실행이 5~12시간씩 늦게 돌아 아침 갱신에 뉴스 수치가 빠지던 문제. 실패해도 수집은 계속
+      - name: pull latest news.json from Drive
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys, urllib.request
+          FOLDER = "1eqjmV0Z7Fm-Vr9SQbA0z4OAH0LkYvhmN"
+          html = urllib.request.urlopen(
+              f"https://drive.google.com/embeddedfolderview?id={FOLDER}", timeout=30).read().decode("utf-8", "replace")
+          pairs = re.findall(r'id="entry-([-\w]+)".*?flip-entry-title">([^<]+)<', html, re.S)
+          cands = sorted((t, i) for i, t in pairs if re.fullmatch(r"news_\d{8}\.json", t))
+          if not cands:
+              sys.exit("ERROR: 폴더에서 news_YYYYMMDD.json을 찾지 못함")
+          name, fid = cands[-1]
+          raw = urllib.request.urlopen(
+              f"https://drive.google.com/uc?export=download&id={fid}", timeout=30).read().decode("utf-8", "replace")
+          data = json.loads(raw)
+          for key in ("anthropic_rev", "openai_rev", "cds"):
+              if key not in data:
+                  sys.exit(f"ERROR: 필수 키 누락: {key}")
+          with open("gpu-cloud/news.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False)
+          print(f"OK: {name} ({len(raw)} bytes)")
+          EOF
+
       - name: collect and build
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -36,7 +62,7 @@ jobs:
         run: |
           git config user.name "tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gpu-cloud/cache.json gpu-cloud/index.html
+          git add gpu-cloud/cache.json gpu-cloud/index.html gpu-cloud/news.json gpu-cloud/status.json
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
