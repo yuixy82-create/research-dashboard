@@ -3492,6 +3492,56 @@ def collect_openrouter(existing):
     return {"OR_TOKENS": out} if out else {}
 
 
+# ------------------------------------------------------------
+# CDS 5Y 공개 체결가 (26.12.15): DTCC 공개 거래 기록을 irates.today가 정리한 CSV.
+#   Bloomberg 차트 PDF(cds.json)가 끊긴 뒤 구간을 잇는 자동 수집원. 체결이 있는 날만 값이 있음.
+#   PDF가 새로 들어오면 그 기간은 PDF 값이 우선 (build_html에서 PDF 마지막 날짜 이후만 붙임)
+# ------------------------------------------------------------
+CDS_DTCC = {"CDS_DTCC_CRWV": "https://irates.today/name/coreweave.csv",
+            "CDS_DTCC_ORCL": "https://irates.today/name/oracle.csv"}
+
+
+def collect_cds_dtcc():
+    out = {}
+    for key, url in CDS_DTCC.items():
+        raw = http_get(url) or http_get("https://r.jina.ai/" + url, headers={"User-Agent": "python-urllib"})
+        pts = {}
+        for line in (raw or "").splitlines():
+            a = line.strip().split(",")
+            if len(a) >= 2 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]) and a[1]:
+                try:
+                    v = float(a[1])
+                except ValueError:
+                    continue
+                if 10 <= v <= 5000:
+                    pts[a[0]] = round(v, 1)
+        if len(pts) >= 20:
+            out[key] = pts
+            print("  %s: %d일, 최근 %s %.1fbp" % (key, len(pts), max(pts), pts[max(pts)]))
+        else:
+            print("  [warn] %s 수집 실패 (행 %d개)" % (key, len(pts)))
+    return out
+
+
+# 점검용 요약 (26.12.15): 화면에 그려진 계열별 마지막 날짜를 status.json에 남긴다.
+#   뉴스·공시로 넣는 계열(⑦~⑪·⑬·⑭)은 신선도 경고 대상이 아니라서, 매일 점검 작업이 이 파일로 판단함
+STATUS_KEYS = ["cds", "oracle_cds", "anthropic_rev", "anthropic_rev_tt", "openai_rev", "openai_rev_gross",
+               "openai_agent_wau", "cloud_rpo_msft", "cloud_rpo_orcl", "cloud_rpo_googl", "cloud_rpo_amzn",
+               "anthropic_commit_min", "crwv_margin", "anthropic_compute_serving", "anthropic_compute_serving_q"]
+
+
+def write_status(cache, stale):
+    ser = cache.get("series", {})
+    last = lambda s: max((d for d, v in (s or {}).items() if v is not None), default=None)
+    save_json(os.path.join(ROOT, "status.json"), {
+        "built_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "auto_stale": [{"name": n, "sec": s, "last": l, "age": a, "limit": lim} for n, s, l, a, lim in stale],
+        "auto_last": {k: last(ser.get(k)) for _, _, k, _ in FRESH_RULES},
+        "manual_last": {k: (seed_series(k)[-1][0] if seed_series(k) else None) for k in STATUS_KEYS},
+        "cds_pdf_asof": load_json(os.path.join(ROOT, "cds.json"), {}).get("asof"),
+    })
+
+
 T = {"primary": "#4A5228", "heading": "#5F6C2C", "vivid": "#A2B84A",
      "fillLight": "#E3E6D2", "bgTint": "#F3F4EA", "teal": "#2E97A7",
      "tealLight": "#81C0CB", "tealBg": "#E6F2F4", "red": "#B7332B",
@@ -3782,6 +3832,8 @@ FRESH_RULES = [  # (표시 이름, 섹션, 캐시 키, 허용 일수)
     ("토큰 지출·사용량 (Ramp)", "⑫", "RAMP_SPEND", 21),
     ("토큰 단가 (Ramp)", "⑫", "RAMP_PX_ALL", 21),
     ("AI 도입률 (Ramp)", "⑫", "RAMP_ADOPT", 95),
+    ("코어위브 CDS (DTCC 공개 체결)", "⑦", "CDS_DTCC_CRWV", 14),
+    ("오라클 CDS (DTCC 공개 체결)", "⑦", "CDS_DTCC_ORCL", 21),
 ]
 
 
@@ -4004,6 +4056,16 @@ def build_html():
             SEED[k]["points"] = sorted(keep + [list(p) for p in pts], key=lambda p: p[0])
 
     cache = load_json(CACHE_FILE, {"daily": {}, "series": {}})
+    # PDF가 끊긴 뒤 구간은 DTCC 공개 체결가로 잇는다 (PDF 마지막 날짜 이후만. 언론 보도치가 있는 날은 보도치)
+    cds_dtcc_last = None
+    for k, ck in (("cds", "CDS_DTCC_CRWV"), ("oracle_cds", "CDS_DTCC_ORCL")):
+        base_last = (cds_file.get(k) or [[""]])[-1][0]
+        have = {p[0] for p in SEED[k]["points"]}
+        add = [[d, v] for d, v in sorted((cache.get("series", {}).get(ck) or {}).items())
+               if d > base_last and d not in have and v is not None]
+        if add:
+            SEED[k]["points"] = sorted(SEED[k]["points"] + add, key=lambda p: p[0])
+            cds_dtcc_last = max(cds_dtcc_last or "", add[-1][0])
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     n_days = len(cache.get("daily", {}))
     stale = check_freshness(cache)
@@ -4322,6 +4384,8 @@ def build_html():
     ], h=250, yfmt=lambda v: "%.0fbp" % v)
     cds_src = ("Bloomberg 1Y 차트 PDF를 픽셀로 읽은 일별 값 (%s까지). 그 뒤 날짜는 언론 보도치"
                % fmt_kr(cds_asof)) if cds_asof else "언론 보도치 (주요 시점만)"
+    if cds_dtcc_last:
+        cds_src += "와 DTCC 공개 체결가 (%s까지 자동 수집. 체결이 있는 날만 찍히고 체결이 적은 날은 값이 튐)" % fmt_kr(cds_dtcc_last)
     # ⑥ 설명문: 갭(조정영업이익률 − 이자비용/매출)을 데이터에서 계산해 자동 작성
     _q = lambda d: "%s.%dQ" % (d[2:4], (int(d[5:7]) + 2) // 3)
     _mi = dict(cw_int)
@@ -4536,7 +4600,7 @@ GB300은 시간당 정가를 공개하는 곳이 베르다 한 곳뿐임(오라�
 <div class="note">Net = CSP를 통해 판 API 매출에서 CSP 몫(인프라 비용 차감 후 20~30%)을 뺀 매출. 오픈AI는 26년 초부터 이 기준으로 발표<br>
 <span class="key">앤스로픽은 Net을 발표하지 않음. 올리브 선 두 개는 ⑧의 값 × 0.73으로 역산한 환산치이며 회사 발표치가 아님</span><br>
 오픈AI: 25.12 $20B → 26.02~04 $25B → 2분기 평균 $26.8B (분기 실매출 $6.7B × 4, WSJ) → 26.07 $30B → 26.08 $38B → <b>26.09 $50B</b><br>
-3분기 실매출은 약 $10B로 처음 $10B을 넘김 (Bloomberg 26.11.11, 2분기 $6.7B 대비 약 +50%). 10월 이후 연환산은 새 보도 없음<br>
+3분기 실매출은 약 $10B로 처음 $10B을 넘김 (Bloomberg 26.11.11, 2분기 $6.7B 대비 약 +50%). 26.11 말 연환산은 약 $50B로 두 달째 제자리, 4분기 내부 목표보다 약 20% 낮음 (WSJ 26.12.03)<br>
 26.02~04 정체는 실제 보도치 (The Information 26.03, 오픈AI "월 $2B" 언급). 같은 기간 앤스로픽은 $14B → $47B로 급성장</div>
 </div>
 
@@ -4673,6 +4737,10 @@ def main():
     for k, s in collect_openrouter(cache["series"]).items():
         cache["series"].setdefault(k, {}).update(s)
 
+    print("[+] CDS 5Y 공개 체결가 (DTCC)")
+    for k, s in collect_cds_dtcc().items():
+        cache["series"][k] = dict(s)
+
     for k in list(cache["series"]):
         if k.startswith(("RAMP_", "OR_")):      # 토큰 계열은 25.01부터 전체 보관
             continue
@@ -4687,6 +4755,7 @@ def main():
     if not _stale:
         print("신선도 점검: %d개 항목 정상" % len(FRESH_RULES))
     build_html()
+    write_status(cache, _stale)
 
 
 if __name__ == "__main__":
