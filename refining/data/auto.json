@@ -1,22 +1,22 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-15T22:09:29+00:00",
-  "status": "ok",
+  "updatedAt": "2026-12-15T23:47:36+00:00",
+  "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
-      "value": 56.31,
+      "value": 54.96,
       "unit": "$/bbl",
       "asOf": "2026-12-15",
-      "note": null,
-      "source": "NYMEX ULSD · WTI F27물 종가 기반 산출",
+      "note": "장중 잠정치",
+      "source": "NYMEX ULSD · WTI F27물 장중 기반 산출",
       "mode": "auto"
     },
     "crack_3_2_1": {
-      "value": 33.19,
+      "value": 32.17,
       "unit": "$/bbl",
       "asOf": "2026-12-15",
-      "note": null,
-      "source": "NYMEX F27물 종가 기반 산출",
+      "note": "장중 잠정치",
+      "source": "NYMEX F27물 장중 기반 산출",
       "mode": "auto"
     },
     "us_distillate_stock": {
@@ -40,7 +40,7 @@
       "value": 3710,
       "unit": "$/t",
       "asOf": "2026-11-23",
-      "note": "4cSt FOB Asia 범위 3,690~3,730 · 이후 리포트 2건 미수집(구독자 전용)",
+      "note": "4cSt FOB Asia 범위 3,690~3,730 · 이후 리포트 3건 미수집(구독자 전용)",
       "source": "Lubes'n'Greases 주간 리포트",
       "mode": "auto"
     },
@@ -48,10 +48,12 @@
       "value": 3055,
       "unit": "$/t",
       "asOf": "2026-11-23",
-      "note": "Group III 3,710 − Brent 89.37 × 7.33 · 이후 리포트 2건 미수집(구독자 전용)",
+      "note": "Group III 3,710 − Brent 89.37 × 7.33 · 이후 리포트 3건 미수집(구독자 전용)",
       "source": "Lubes'n'Greases · NYMEX Brent 선물",
       "mode": "auto"
     }
   },
-  "errors": []
+  "errors": [
+    "customs: px_naphtha_spread: Remote end closed connection without response"
+  ]
 }
