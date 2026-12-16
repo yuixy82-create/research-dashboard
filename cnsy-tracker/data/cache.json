@@ -105,7 +105,7 @@
     "filed": "2026-09-18",
     "items": "06b",
     "acc": "0001193125-26-395734",
-    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526395734/xslFormDX01/primary_doc.xml"
+    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526395734/xslFormDX08/primary_doc.xml"
    },
    {
     "form": "8-K",
@@ -189,7 +189,7 @@
     "filed": "2026-06-18",
     "items": "",
     "acc": "0001193125-26-275955",
-    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526275955/pstv-20260618.htm"
+    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526275955/pstv-exfiling_fees.htm"
    },
    {
     "form": "EFFECT",
@@ -1484,7 +1484,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-16 14:35",
+  "updated": "2026-12-16 18:27",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1493,12 +1493,12 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "ok",
+   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 1
+  "new_events": 0
  }
 }
