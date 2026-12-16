@@ -4,6 +4,13 @@
   "list": [
    {
     "form": "8-K",
+    "filed": "2026-12-15",
+    "items": "3.01",
+    "acc": "0001193125-26-497578",
+    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526497578/cnsy-20261209.htm"
+   },
+   {
+    "form": "8-K",
     "filed": "2026-11-16",
     "items": "8.01,9.01",
     "acc": "0001193125-26-462116",
@@ -274,13 +281,6 @@
     "items": "",
     "acc": "0001193125-26-228917",
     "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526228917/xslF345X06/ownership.xml"
-   },
-   {
-    "form": "8-K",
-    "filed": "2026-05-15",
-    "items": "5.07",
-    "acc": "0001193125-26-227059",
-    "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526227059/pstv-20260514.htm"
    }
   ]
  },
@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.6526,
+  "price": 0.6888,
   "prev": 4.85,
   "high52": 16.25,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-15",
-    "close": 4.85
-   },
    {
     "date": "2026-06-16",
     "close": 4.57
@@ -965,10 +961,6 @@
    {
     "date": "2026-12-14",
     "close": 0.68
-   },
-   {
-    "date": "2026-12-15",
-    "close": 0.653
    }
   ]
  },
@@ -1224,6 +1216,13 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-16",
+   "level": "orange",
+   "axis": "자본",
+   "text": "SEC 8-K 제출 (2026-12-15) · Item 3.01",
+   "link": "https://www.sec.gov/Archives/edgar/data/1095981/000119312526497578/cnsy-20261209.htm"
+  },
   {
    "date": "2026-12-14",
    "level": "orange",
@@ -1485,7 +1484,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-16 00:16",
+  "updated": "2026-12-16 14:35",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1494,12 +1493,12 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
+   "news": "ok",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 0
+  "new_events": 1
  }
 }
