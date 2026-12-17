@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.644,
+  "price": 0.6799,
   "prev": 4.57,
   "high52": 16.25,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-16",
-    "close": 4.57
-   },
    {
     "date": "2026-06-17",
     "close": 4.31
@@ -965,10 +961,6 @@
    {
     "date": "2026-12-15",
     "close": 0.69
-   },
-   {
-    "date": "2026-12-16",
-    "close": 0.644
    }
   ]
  },
@@ -1086,6 +1078,12 @@
    "modified": "2026-10-07"
   },
   {
+   "title": "How does the CNSide® CSF TCE Assay Quantify Tumor Cells for Leptomeningeal Metastases Disease?",
+   "link": "https://cnside-dx.com/how-the-cnside-csf-assay-quantifies-tumor-cells-in-leptomeningeal-disease/",
+   "date": "2026-05-11",
+   "modified": "2026-12-17"
+  },
+  {
    "title": "CNSide Becomes Medicare-Enrolled Laboratory",
    "link": "https://cnside-dx.com/cnside-becomes-medicare-enrolled-laboratory/",
    "date": "2026-05-07",
@@ -1156,12 +1154,6 @@
    "link": "https://cnside-dx.com/ispor-2026-data-on-potential-economic-impact-of-earlier-lm-detection-with-cnside-csf-assay/",
    "date": "2026-03-19",
    "modified": "2026-06-17"
-  },
-  {
-   "title": "CNSide to Attend AACR Special Conference on Brain Cancer Research in 2026",
-   "link": "https://cnside-dx.com/cnside-to-attend-aacr-special-conference-on-brain-cancer-research/",
-   "date": "2026-03-17",
-   "modified": "2026-06-05"
   }
  ],
  "reddit": [],
@@ -1224,6 +1216,13 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-17",
+   "level": "yellow",
+   "axis": "진단",
+   "text": "CNSide: How does the CNSide® CSF TCE Assay Quantify Tumor Cells for Leptomeningeal Metastases Disease?",
+   "link": "https://cnside-dx.com/how-the-cnside-csf-assay-quantifies-tumor-cells-in-leptomeningeal-disease/"
+  },
   {
    "date": "2026-12-16",
    "level": "orange",
@@ -1492,7 +1491,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-17 05:50",
+  "updated": "2026-12-17 10:42",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1501,12 +1500,12 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
+   "news": "ok",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 0
+  "new_events": 1
  }
 }
