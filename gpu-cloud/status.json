@@ -1,19 +1,19 @@
 {
  "auto_last": {
-  "CDS_DTCC_CRWV": "2026-12-16",
+  "CDS_DTCC_CRWV": "2026-12-18",
   "CDS_DTCC_ORCL": "2026-12-04",
   "HY_OAS": "2026-12-18",
   "RAMP_ADOPT": "2026-11-01",
   "RAMP_PX_ALL": "2026-12-11",
   "RAMP_SPEND": "2026-12-11",
-  "SD_B200_ALL": "2026-12-17",
-  "SD_B300_ALL": "2026-12-17",
-  "SD_H100_NEO": "2026-12-17",
+  "SD_B200_ALL": "2026-12-18",
+  "SD_B300_ALL": "2026-12-18",
+  "SD_H100_NEO": "2026-12-18",
   "SOFR": "2026-12-17",
   "UST10Y": "2026-12-18"
  },
  "auto_stale": [],
- "built_at": "2026-12-19 03:00 KST",
+ "built_at": "2026-12-19 07:09 KST",
  "cds_pdf_asof": "2026-10-22",
  "manual_last": {
   "anthropic_commit_min": "2026-09-30",
@@ -21,7 +21,7 @@
   "anthropic_compute_serving_q": null,
   "anthropic_rev": "2026-10-31",
   "anthropic_rev_tt": "2026-10-30",
-  "cds": "2026-12-16",
+  "cds": "2026-12-18",
   "cloud_rpo_amzn": "2026-09-30",
   "cloud_rpo_googl": "2026-09-30",
   "cloud_rpo_msft": "2026-09-30",
