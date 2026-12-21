@@ -1,10 +1,10 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-21T21:22:58+00:00",
+  "updatedAt": "2026-12-21T22:09:29+00:00",
   "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
-      "value": 60.02,
+      "value": 59.99,
       "unit": "$/bbl",
       "asOf": "2026-12-21",
       "note": null,
@@ -12,7 +12,7 @@
       "mode": "auto"
     },
     "crack_3_2_1": {
-      "value": 34.96,
+      "value": 34.99,
       "unit": "$/bbl",
       "asOf": "2026-12-21",
       "note": null,
