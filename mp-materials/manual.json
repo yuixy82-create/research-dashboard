@@ -268,6 +268,40 @@
  ],
  "timeline": [
   {
+   "when": "26.12.21~22",
+   "title": "미 의회 반도체 수출통제 법안 통과 → 중국 반제 경고",
+   "body": "미 의회 26.12.21 수출통제 현대화 법안 통과(상원 만장일치, 하원 331대 0): AI 칩·반도체 장비의 대중 수출 제한 강화, 트럼프 서명 전<br>중국 상무부 26.12.22: 미국이 강행하면 단호히 반제하겠다고 발표, 반제 수단 미공개<br>희토류·유예 언급 없음: 만료일 27.01.10 유지",
+   "links": [
+    [
+     "ABC News",
+     "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+    ],
+    [
+     "每经网 (상무부 문답)",
+     "https://www.nbd.com.cn/articles/2026-12-22/4684214.html"
+    ],
+    [
+     "Quartz",
+     "https://qz.com/china-countermeasures-ai-chip-export-bill-congress-122226"
+    ]
+   ]
+  },
+  {
+   "when": "26.12.21",
+   "title": "11월 중국 대미 자석 수출: 25.01 이후 최고",
+   "body": "중국 세관 자료: 11월 대미 희토류 자석 수출 678톤, 전월 대비 20% 증가, 25.01 이후 최고<br>전체 자석 수출 6,081톤: 전월 대비 6.8% 증가, 전년 대비 1.1% 감소<br>4월 규제의 수출허가제는 그대로 시행 중",
+   "links": [
+    [
+     "Bloomberg",
+     "https://finance.yahoo.com/economy/policy/articles/china-rare-earth-magnet-exports-023613381.html"
+    ],
+    [
+     "SMM",
+     "https://news.metal.com/newscontent/BDD2PYKC6LTNTDAQE2K2Q6IRNK54YK3M5GMTHUA-chinas-rare-earth-magnet-exports-up-68-mom-slight-yoy-dip-in-november-2026"
+    ]
+   ]
+  },
+  {
    "when": "26.12.17",
    "title": "중국 상무부: 휴전 추가 연장 이행 방침",
    "body": "황링 대변인 정례 브리핑: 양국 경제무역팀이 쿠알라룸푸르 협의 공동 안배의 추가 연장을 이행하겠다고 발언<br>연장 기간·새 만료일 미공개, 희토류·수출통제 언급 없음: 만료일 27.01.10 유지<br>미국 쪽 공식 발표 없음",
