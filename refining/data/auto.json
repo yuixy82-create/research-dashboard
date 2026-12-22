@@ -1,10 +1,10 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-21T22:09:29+00:00",
+  "updatedAt": "2026-12-22T03:28:59+00:00",
   "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
-      "value": 59.99,
+      "value": 59.95,
       "unit": "$/bbl",
       "asOf": "2026-12-21",
       "note": null,
@@ -54,6 +54,7 @@
     }
   },
   "errors": [
-    "eia: WDISTUS1: HTTP Error 403: Forbidden"
+    "eia: WDISTUS1: HTTP Error 403: Forbidden",
+    "customs: px_naphtha_spread: <urlopen error timed out>"
   ]
 }
