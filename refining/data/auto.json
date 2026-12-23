@@ -1,20 +1,20 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-23T02:57:49+00:00",
+  "updatedAt": "2026-12-23T19:24:28+00:00",
   "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
-      "value": 59.13,
+      "value": 57.25,
       "unit": "$/bbl",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "note": null,
       "source": "NYMEX ULSD · WTI G27물 종가 기반 산출",
       "mode": "auto"
     },
     "crack_3_2_1": {
-      "value": 33.41,
+      "value": 34.45,
       "unit": "$/bbl",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "note": null,
       "source": "NYMEX G27물 종가 기반 산출",
       "mode": "auto"
@@ -54,7 +54,6 @@
     }
   },
   "errors": [
-    "eia: WDISTUS1: HTTP Error 403: Forbidden",
-    "customs: px_naphtha_spread: Remote end closed connection without response"
+    "eia: WDISTUS1: HTTP Error 403: Forbidden"
   ]
 }
