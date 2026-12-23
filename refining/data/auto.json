@@ -1,6 +1,6 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-23T02:49:22+00:00",
+  "updatedAt": "2026-12-23T02:57:49+00:00",
   "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
@@ -39,16 +39,16 @@
     "group3_price": {
       "value": 3710,
       "unit": "$/t",
-      "asOf": "2026-11-23",
-      "note": "4cSt FOB Asia 범위 3,690~3,730 · 이후 리포트 3건 미수집(구독자 전용)",
+      "asOf": "2026-12-21",
+      "note": "4cSt FOB Asia 범위 3,690~3,730",
       "source": "Lubes'n'Greases 주간 리포트",
       "mode": "auto"
     },
     "group3_spread": {
-      "value": 3055,
+      "value": 3046,
       "unit": "$/t",
-      "asOf": "2026-11-23",
-      "note": "Group III 3,710 − Brent 89.37 × 7.33 · 이후 리포트 3건 미수집(구독자 전용)",
+      "asOf": "2026-12-21",
+      "note": "Group III 3,710 − Brent 90.61 × 7.33",
       "source": "Lubes'n'Greases · NYMEX Brent 선물",
       "mode": "auto"
     }
