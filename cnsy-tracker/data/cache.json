@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.531,
+  "price": 0.52,
   "prev": 4.08,
   "high52": 15.25,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-23",
-    "close": 4.08
-   },
    {
     "date": "2026-06-24",
     "close": 3.96
@@ -967,8 +963,8 @@
     "close": 0.58
    },
    {
-    "date": "2026-12-23",
-    "close": 0.531
+    "date": "2026-12-22",
+    "close": 0.56
    }
   ]
  },
@@ -1499,7 +1495,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-24 03:41",
+  "updated": "2026-12-24 10:10",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1508,7 +1504,7 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "ok",
+   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
