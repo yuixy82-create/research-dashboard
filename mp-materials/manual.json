@@ -222,7 +222,7 @@
   {
    "name": "2025년 10월 추가 규제",
    "items": "홀뮴·어븀·툴륨·유로퓸·이터븀 5종, 가공 장비·기술, 일부 해외 제조품의 재수출<br>지정 중국산 투입품의 가치 비중 0.1% 이상 기준 포함",
-   "status": "<b>27.07.10까지 시행 유예</b><br>미국 26.12.23 발표 기준, 중국 공고 전",
+   "status": "<b>27.07.10까지 시행 유예</b><br>양국 26.12.23~24 발표 기준, 중국 유예 공고 전",
    "links": [
     [
      "제57호",
@@ -268,25 +268,29 @@
  ],
  "timeline": [
   {
-   "when": "26.12.23",
-   "title": "미국: 미중 휴전 6개월 연장 발표",
+   "when": "26.12.23~24",
+   "title": "미중 휴전 6개월 연장: 양국 공식 발표",
    "star": true,
-   "body": "베선트 재무장관·그리어 USTR 대표 공동 성명: 양국이 부산 합의를 6개월 연장, 만료일 27.01.10 → 27.07.10<br>항목별 세부 조건 미공개<br>중국 쪽 확인과 10월 규제 유예 연장 공고는 아직 없음",
+   "body": "미국 26.12.23 베선트 재무장관·그리어 USTR 대표 공동 성명: 부산 합의 6개월 연장, 만료일 27.01.10 → 27.07.10<br>중국 상무부 26.12.24 확인: 쿠알라룸푸르 공동 안배를 27.07.10까지 연장, 이행 공고는 각자 국내 절차에 따라 추후 발표<br>10월 규제 유예 연장 공고는 아직 없음: 현행 유예 공고의 만료일은 27.01.10 그대로",
    "links": [
     [
      "Reuters",
-     "https://ca.finance.yahoo.com/news/us-china-agree-6-month-211850006.html"
+     "https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/"
     ],
     [
      "AP",
      "https://www.klkntv.com/i/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/"
+    ],
+    [
+     "신화 (상무부 발표)",
+     "https://www.xinhuanet.com/fortune/20261224/966a6c3b9c2941f083fb87219474c228/c.html"
     ]
    ]
   },
   {
-   "when": "26.12.21~23",
+   "when": "26.12.21~24",
    "title": "미 의회 반도체 수출통제 법안 통과 → 중국 반제 경고",
-   "body": "미 의회 26.12.21 수출통제 현대화 법안 통과(상원 만장일치, 하원 331대 0): AI 칩·반도체 장비의 대중 수출 제한 강화<br>중국 상무부 26.12.22: 미국이 강행하면 단호히 반제하겠다고 발표, 반제 수단 미공개<br>트럼프 26.12.22~23 WSJ 인터뷰: 서명 여부 미정, 법안이 대규모 무역전쟁을 부를 수 있다고 발언",
+   "body": "미 의회 26.12.21 수출통제 현대화 법안 통과(상원 만장일치, 하원 331대 0): AI 칩·반도체 장비의 대중 수출 제한 강화<br>중국 상무부 26.12.22: 미국이 강행하면 단호히 반제하겠다고 발표, 반제 수단 미공개<br>트럼프 26.12.24 NBC 인터뷰: 거부권 없이 서명하겠다고 발언, 아직 서명 전. 앞서 WSJ에는 대규모 무역전쟁을 부를 수 있다고 발언",
    "links": [
     [
      "ABC News",
@@ -297,8 +301,8 @@
      "https://www.nbd.com.cn/articles/2026-12-22/4684214.html"
     ],
     [
-     "Quartz (트럼프 발언)",
-     "https://qz.com/trump-warns-ai-chip-export-bill-trade-war-122326"
+     "Axios (트럼프 발언)",
+     "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia"
     ]
    ]
   },
