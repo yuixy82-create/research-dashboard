@@ -6,14 +6,22 @@
   "RAMP_ADOPT": "2026-11-01",
   "RAMP_PX_ALL": "2026-12-18",
   "RAMP_SPEND": "2026-12-18",
-  "SD_B200_ALL": "2026-12-24",
-  "SD_B300_ALL": "2026-12-24",
-  "SD_H100_NEO": "2026-12-24",
+  "SD_B200_ALL": "2026-12-25",
+  "SD_B300_ALL": "2026-12-25",
+  "SD_H100_NEO": "2026-12-25",
   "SOFR": "2026-12-23",
   "UST10Y": "2026-12-24"
  },
- "auto_stale": [],
- "built_at": "2026-12-25 11:41 KST",
+ "auto_stale": [
+  {
+   "age": 22,
+   "last": "2026-12-04",
+   "limit": 21,
+   "name": "오라클 CDS (DTCC 공개 체결)",
+   "sec": "⑦"
+  }
+ ],
+ "built_at": "2026-12-26 04:14 KST",
  "cds_pdf_asof": "2026-10-22",
  "manual_last": {
   "anthropic_commit_min": "2026-09-30",
