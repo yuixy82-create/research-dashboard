@@ -1170,7 +1170,7 @@
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
-  "checked": "2026-12-27"
+  "checked": "2026-12-28"
  },
  "disclosed": {
   "lm_multi_treated": 10,
@@ -1499,7 +1499,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-27 09:22",
+  "updated": "2026-12-28 02:50",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
