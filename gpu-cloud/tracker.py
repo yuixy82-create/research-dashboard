@@ -3501,13 +3501,18 @@ CDS_DTCC = {"CDS_DTCC_CRWV": "https://irates.today/name/coreweave.csv",
             "CDS_DTCC_ORCL": "https://irates.today/name/oracle.csv"}
 
 
+CDS_ROWS = {}   # 이번 수집에서 본 표의 마지막 날짜(5년물 값이 빈 날 포함). 출처 고장과 체결 없음을 구분하는 용도 (26.12.26)
+
+
 def collect_cds_dtcc():
     out = {}
     for key, url in CDS_DTCC.items():
         raw = http_get(url) or http_get("https://r.jina.ai/" + url, headers={"User-Agent": "python-urllib"})
-        pts = {}
+        pts, rows = {}, []
         for line in (raw or "").splitlines():
             a = line.strip().split(",")
+            if len(a) >= 2 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]):
+                rows.append(a[0])
             if len(a) >= 2 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]) and a[1]:
                 try:
                     v = float(a[1])
@@ -3517,6 +3522,7 @@ def collect_cds_dtcc():
                     pts[a[0]] = round(v, 1)
         if len(pts) >= 20:
             out[key] = pts
+            CDS_ROWS[key] = max(rows)
             print("  %s: %d일, 최근 %s %.1fbp" % (key, len(pts), max(pts), pts[max(pts)]))
         else:
             print("  [warn] %s 수집 실패 (행 %d개)" % (key, len(pts)))
@@ -3538,6 +3544,7 @@ def write_status(cache, stale):
         "auto_stale": [{"name": n, "sec": s, "last": l, "age": a, "limit": lim} for n, s, l, a, lim in stale],
         "auto_last": {k: last(ser.get(k)) for _, _, k, _ in FRESH_RULES},
         "manual_last": {k: (seed_series(k)[-1][0] if seed_series(k) else None) for k in STATUS_KEYS},
+        "cds_rows": cache.get("cds_rows", {}),
         "cds_pdf_asof": load_json(os.path.join(ROOT, "cds.json"), {}).get("asof"),
     })
 
@@ -3837,6 +3844,11 @@ FRESH_RULES = [  # (표시 이름, 섹션, 캐시 키, 허용 일수)
 ]
 
 
+# CDS는 체결이 있어야 값이 생겨서, 출처 표가 매일 늘고 있으면 5년물 값이 비어도 고장이 아니다 (26.12.26 오라클 22일 공백).
+#   표가 CDS_ROW_LIMIT일 넘게 안 늘면 출처 고장, 표는 늘어도 값이 CDS_QUIET_LIMIT일 넘게 비면 그때도 경고
+CDS_ROW_LIMIT, CDS_QUIET_LIMIT = 7, 45
+
+
 def check_freshness(cache, today=None):
     """[(이름, 섹션, 마지막 날짜 또는 None, 경과 일수, 허용 일수)] — 허용 일수를 넘긴 것만."""
     today = today or datetime.now(KST).date()
@@ -3849,6 +3861,13 @@ def check_freshness(cache, today=None):
             continue
         last = max(ds)
         age = (today - date.fromisoformat(last)).days
+        row = (cache.get("cds_rows") or {}).get(key)
+        if row:
+            row_age = (today - date.fromisoformat(row)).days
+            if row_age > CDS_ROW_LIMIT:
+                stale.append((name + " 출처 표", sec, row, row_age, CDS_ROW_LIMIT))
+                continue
+            limit = CDS_QUIET_LIMIT
         if age > limit:
             stale.append((name, sec, last, age, limit))
     return stale
@@ -4385,7 +4404,11 @@ def build_html():
     cds_src = ("Bloomberg 1Y 차트 PDF를 픽셀로 읽은 일별 값 (%s까지). 그 뒤 날짜는 언론 보도치"
                % fmt_kr(cds_asof)) if cds_asof else "언론 보도치 (주요 시점만)"
     if cds_dtcc_last:
+        _q_days = [(n, p[-1][0]) for n, p in (("코어위브", cds), ("오라클", ora_cds))
+                   if p and (datetime.now(KST).date() - date.fromisoformat(p[-1][0])).days > 7]
         cds_src += "와 DTCC 공개 체결가 (%s까지 자동 수집. 체결이 있는 날만 찍히고 체결이 적은 날은 값이 튐)" % fmt_kr(cds_dtcc_last)
+        for n, d in _q_days:
+            cds_src += ". %s: %s 이후 5년물 값 없음" % (n, fmt_kr(d))
     # ⑥ 설명문: 갭(조정영업이익률 − 이자비용/매출)을 데이터에서 계산해 자동 작성
     _q = lambda d: "%s.%dQ" % (d[2:4], (int(d[5:7]) + 2) // 3)
     _mi = dict(cw_int)
@@ -4740,6 +4763,7 @@ def main():
     print("[+] CDS 5Y 공개 체결가 (DTCC)")
     for k, s in collect_cds_dtcc().items():
         cache["series"][k] = dict(s)
+    cache.setdefault("cds_rows", {}).update(CDS_ROWS)
 
     for k in list(cache["series"]):
         if k.startswith(("RAMP_", "OR_")):      # 토큰 계열은 25.01부터 전체 보관
