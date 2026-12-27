@@ -1,4 +1,8 @@
 {
+ "cds_rows": {
+  "CDS_DTCC_CRWV": "2026-12-24",
+  "CDS_DTCC_ORCL": "2026-12-24"
+ },
  "daily": {
   "2026-08-19": {
    "getdeploying": {
