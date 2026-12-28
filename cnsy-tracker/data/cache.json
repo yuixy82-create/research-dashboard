@@ -453,19 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.519,
-  "prev": 3.96,
+  "price": 0.495,
+  "prev": 4.2,
   "high52": 15.25,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-25",
-    "close": 4.26
-   },
-   {
-    "date": "2026-06-26",
-    "close": 4.2
-   },
    {
     "date": "2026-06-29",
     "close": 4.29
@@ -969,6 +961,10 @@
    {
     "date": "2026-12-24",
     "close": 0.52
+   },
+   {
+    "date": "2026-12-28",
+    "close": 0.495
    }
   ]
  },
@@ -1170,7 +1166,7 @@
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
-  "checked": "2026-12-28"
+  "checked": "2026-12-29"
  },
  "disclosed": {
   "lm_multi_treated": 10,
@@ -1499,7 +1495,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-28 09:35",
+  "updated": "2026-12-29 07:00",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1508,7 +1504,7 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
+   "news": "ok",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
