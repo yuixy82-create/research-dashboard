@@ -964,7 +964,7 @@
    },
    {
     "date": "2026-12-28",
-    "close": 0.495
+    "close": 0.5
    }
   ]
  },
@@ -1495,7 +1495,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-29 07:00",
+  "updated": "2026-12-29 12:29",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1504,7 +1504,7 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "ok",
+   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
