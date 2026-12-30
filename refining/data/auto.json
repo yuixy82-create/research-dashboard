@@ -1,20 +1,20 @@
 {
   "_comment": "GitHub Actions가 덮어쓰는 파일. 손으로 고치지 말 것. manual.json의 같은 key를 덮어씀.",
-  "updatedAt": "2026-12-30T02:56:44+00:00",
+  "updatedAt": "2026-12-30T19:59:23+00:00",
   "status": "partial",
   "indicators": {
     "diesel_crack_1_1": {
-      "value": 50.97,
+      "value": 50.28,
       "unit": "$/bbl",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "note": null,
       "source": "NYMEX ULSD · WTI G27물 종가 기반 산출",
       "mode": "auto"
     },
     "crack_3_2_1": {
-      "value": 32.51,
+      "value": 33.31,
       "unit": "$/bbl",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "note": null,
       "source": "NYMEX G27물 종가 기반 산출",
       "mode": "auto"
