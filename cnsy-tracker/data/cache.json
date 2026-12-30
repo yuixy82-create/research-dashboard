@@ -453,15 +453,11 @@
   }
  },
  "quote": {
-  "price": 0.4806,
+  "price": 0.48,
   "prev": 4.29,
   "high52": 15.25,
   "low52": 0.43,
   "hist": [
-   {
-    "date": "2026-06-29",
-    "close": 4.29
-   },
    {
     "date": "2026-06-30",
     "close": 4.37
@@ -965,10 +961,6 @@
    {
     "date": "2026-12-28",
     "close": 0.5
-   },
-   {
-    "date": "2026-12-29",
-    "close": 0.481
    }
   ]
  },
@@ -1086,6 +1078,12 @@
    "modified": "2026-10-07"
   },
   {
+   "title": "Rethinking CNS Cancer Treatment: Rx for Biotech Insights",
+   "link": "https://cnside-dx.com/rethinking-cns-cancer-treatment-rx-for-biotech-insights/",
+   "date": "2026-05-12",
+   "modified": "2026-12-30"
+  },
+  {
    "title": "How does the CNSide® CSF TCE Assay Quantify Tumor Cells for Leptomeningeal Metastases Disease?",
    "link": "https://cnside-dx.com/how-the-cnside-csf-assay-quantifies-tumor-cells-in-leptomeningeal-disease/",
    "date": "2026-05-11",
@@ -1156,17 +1154,12 @@
    "link": "https://cnside-dx.com/earlier-lm-detection-may-help-reduce-the-economic-burden-of-cancer-care/",
    "date": "2026-03-24",
    "modified": "2026-07-02"
-  },
-  {
-   "title": "ISPOR 2026 Data Highlights Potential Economic Impact of Earlier LM Detection with CNSide® CSF Assay",
-   "link": "https://cnside-dx.com/ispor-2026-data-on-potential-economic-impact-of-earlier-lm-detection-with-cnside-csf-assay/",
-   "date": "2026-03-19",
-   "modified": "2026-06-17"
   }
  ],
  "reddit": [],
  "cms": {
   "cy2027_files": [
+   "https://www.cms.gov/files/zip/cy-2027-final-determinations-new-codes-code-no-applicable-info.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
@@ -1224,6 +1217,20 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-30",
+   "level": "yellow",
+   "axis": "진단",
+   "text": "CNSide: Rethinking CNS Cancer Treatment: Rx for Biotech Insights",
+   "link": "https://cnside-dx.com/rethinking-cns-cancer-treatment-rx-for-biotech-insights/"
+  },
+  {
+   "date": "2026-12-30",
+   "level": "red",
+   "axis": "수가",
+   "text": "CMS CY2027 CLFS 가격결정 파일 게시 — 0640U 단가 확인",
+   "link": "https://www.cms.gov/files/zip/cy-2027-final-determinations-new-codes-code-no-applicable-info.zip"
+  },
   {
    "date": "2026-12-17",
    "level": "yellow",
@@ -1499,7 +1506,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-30 04:40",
+  "updated": "2026-12-30 10:46",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
@@ -1508,12 +1515,12 @@
    "quote": "ok",
    "trials": "ok",
    "ctgov": "ok",
-   "news": "fail: 피드 없음 · ir.cerenome.com(plain=False): The read operation timed out | ir.cerenome.com(plain=True): HTTP Error 403: Forbidden | www.stocktitan",
+   "news": "ok",
    "cnside": "ok",
    "reddit": "ok",
    "cms": "ok",
    "coverage": "ok"
   },
-  "new_events": 0
+  "new_events": 2
  }
 }
