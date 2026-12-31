@@ -453,10 +453,10 @@
   }
  },
  "quote": {
-  "price": 0.436,
-  "prev": 4.29,
+  "price": 0.4604,
+  "prev": 4.37,
   "high52": 15.25,
-  "low52": 0.414,
+  "low52": 0.4099,
   "hist": [
    {
     "date": "2026-06-30",
@@ -965,6 +965,14 @@
    {
     "date": "2026-12-29",
     "close": 0.48
+   },
+   {
+    "date": "2026-12-30",
+    "close": 0.44
+   },
+   {
+    "date": "2026-12-31",
+    "close": 0.46
    }
   ]
  },
@@ -1167,7 +1175,7 @@
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-new-tests.zip",
    "https://www.cms.gov/files/zip/cy-2027-preliminary-determinations-tests-no-pp-data.zip"
   ],
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  "disclosed": {
   "lm_multi_treated": 10,
@@ -1510,7 +1518,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-31 10:31",
+  "updated": "2027-01-01 04:34",
   "ticker": "CNSY",
   "cik": "0001095981",
   "status": {
