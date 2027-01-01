@@ -199,40 +199,41 @@
 },
 "log": {
 "aux": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "msg": "dy_usd 12-31 $185.6, tb_usd 12-31 $860.0",
 "ok": true
 },
 "cons": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "lastOk": "2026-12-07 12:45",
 "msg": "추정치 표의 EBITDA 줄을 못 찾음",
 "ok": false
 },
 "earn": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "msg": "26.3Q 확인됨(표 대조 일치), 26.4Q 아직 없음",
 "ok": true
 },
 "fx": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "msg": "frankfurter 65일",
 "ok": true
 },
 "ndpr": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "msg": "2026-12-31 731,000 위안/톤, 요약 문장, 대조 일치",
 "ok": true
 },
 "px": {
-"at": "2027-01-01 07:09",
+"at": "2027-01-01 12:06",
 "msg": "야후 64일, 최신 2026-12-31",
 "ok": true
 },
 "trades": {
-"at": "2027-01-01 07:09",
-"msg": "오픈인사이더 17행 (기존과 겹침 17, 신규 0) · SEC 미사용: 신고서 목록(data.sec.gov): HTTP Error 403: Forbidden",
-"ok": true
+"at": "2027-01-01 12:06",
+"lastOk": "2027-01-01 07:09",
+"msg": "direct: timed out; reader: HTTP Error 422: Unprocessable Entity; reader: HTTP Error 422: Unprocessable Entity",
+"ok": false
 }
 },
 "ndpr": {
@@ -1084,5 +1085,5 @@
 "title": "Chairman and CEO"
 }
 ],
-"updatedAt": "2027-01-01 07:09"
+"updatedAt": "2027-01-01 12:09"
 }
